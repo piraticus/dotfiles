@@ -18,6 +18,10 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { 
         config.allowUnfree = true;
+        config.nvidia.acceptLicense = true;
+        config.problems.handlers = {
+             "gtk+".broken = "warn"; # or "ignore"
+           };
       };
       
     in{

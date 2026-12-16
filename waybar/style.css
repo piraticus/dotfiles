@@ -32,6 +32,19 @@ tooltip label {
     padding: 0 10px;
 }
 
+#tray {
+    background: @background;
+    /* color: @foreground; */
+    padding: 0 10px;
+    
+}
+#tray>.active {
+    color: @foreground;
+}
+#tray widget>image{
+    color: @foreground;
+}
+
 #workspaces {
     transition: all 250ms ease-in-out;
 }
