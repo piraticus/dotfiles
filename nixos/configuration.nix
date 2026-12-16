@@ -133,7 +133,8 @@
      hyprlock
      wofi
      waybar
-     swaynotificationcenter
+     # swaynotificationcenter
+     dunst
      swaybg
      fuzzel
      killall
@@ -162,6 +163,8 @@
      inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
      python3Packages.oscrypto
 
+     hyprpolkitagent
+     xdg-desktop-portal-hyprland
      discord
   ];
 
