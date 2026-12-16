@@ -47,7 +47,8 @@
   services.displayManager.defaultSession = "plasma"; # or "plasmawayland" if you want it to be the default
   services.desktopManager.plasma6.enable = true;
   hardware.nvidia.powerManagement.enable = true; # For NVIDIA GPUs
-  
+  # hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
+  hardware.nvidia.branch = "legacy_580";
   hardware.graphics.enable = true;
   services.xserver.videoDrivers = [ "modesetting" ];
   # hardware.nvidia.open = false;
@@ -59,13 +60,17 @@
   #   nvidiaBusId = "PCI:1@0:0:0";
   # };
 
-  programs.hyprland.enable = true;
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true; # recommended for most users
+    xwayland.enable = true; # Xwayland can be disabled.
+  };
 
   # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
+  # services.xserver.xkb = {
+  #   layout = "us";
+  #   variant = "";
+  # };
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -131,6 +136,7 @@
      swaybg
      wlogout
      hyprlock
+     hyprpaper
      wofi
      waybar
      # swaynotificationcenter
@@ -156,16 +162,16 @@
      everforest-cursors
      kdePackages.knewstuff
      nwg-look
+     discord
+     calibre
+     dunst
+     hyprpolkitagent
+     xdg-desktop-portal-hyprland
      wine-wayland
      pavucontrol
      brightnessctl
-     calibre
      inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
      python3Packages.oscrypto
-
-     hyprpolkitagent
-     xdg-desktop-portal-hyprland
-     discord
   ];
 
   programs.steam = {
@@ -207,8 +213,8 @@
   };
 
   # Enable Logitech hardware support and Solaar GUI
-  hardware.logitech.wireless.enable = true;
-  hardware.logitech.wireless.enableGraphical = true; # This implicitly enables the solaar service
+  # hardware.logitech.wireless.enable = true;
+  # hardware.logitech.wireless.enableGraphical = true; # This implicitly enables the solaar service
 
   services.udisks2.enable = true;
   
